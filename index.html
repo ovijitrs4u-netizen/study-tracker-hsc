@@ -1,1 +1,125 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Tracker HSC</title>
+
+<style>
+body {
+  margin: 0;
+  background: #0f172a;
+  color: white;
+  font-family: sans-serif;
+}
+
+.container {
+  padding: 15px;
+}
+
+.box {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+}
+
+.progress {
+  height: 10px;
+  background: gray;
+  border-radius: 5px;
+}
+
+.bar {
+  height: 10px;
+  background: lime;
+  border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📚 Study Tracker</h2>
+
+<div class="box">
+<h3>Study Input</h3>
+<input id="subject" placeholder="Subject (Physics)">
+<input id="time" placeholder="Time (hour)">
+<button onclick="save()">Save</button>
+</div>
+
+<div class="box">
+<h3>Today Data</h3>
+<div id="list"></div>
+</div>
+
+<div class="box">
+<h3>Progress</h3>
+<p id="percent"></p>
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+</div>
+
+</div>
+
+<script>
+
+let data = JSON.parse(localStorage.getItem("study")) || [];
+
+function save() {
+  let sub = document.getElementById("subject").value;
+  let time = parseFloat(document.getElementById("time").value);
+
+  if (!sub || !time) return alert("Fill all!");
+
+  data.push({sub, time});
+  localStorage.setItem("study", JSON.stringify(data));
+
+  show();
+}
+
+function show() {
+  let list = document.getElementById("list");
+  let total = 0;
+  list.innerHTML = "";
+
+  data.forEach(d => {
+    total += d.time;
+    list.innerHTML += `<p>${d.sub} = ${d.time} hr</p>`;
+  });
+
+  let percent = Math.min(total * 10, 100);
+
+  document.getElementById("percent").innerText = percent + "% Done";
+  document.getElementById("bar").style.width = percent + "%";
+}
+
+show();
+
+</script>
+
+</body>
+</html>
